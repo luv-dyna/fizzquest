@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPM Form 5 English: Science & Tech Quest</title>
+  <style>
+    :root {
+      --bg-yellow: #fef9c3;
+      --bg-blue: #e0f2fe;
+      --card-bg: #ffffff;
+      --soft-yellow: #fef08a;
+      --soft-yellow-light: #fefce8;
+      --accent-yellow: #facc15;
+      --soft-blue: #bae6fd;
+      --soft-blue-light: #f0f9ff;
+      --primary-blue: #0284c7;
+      --primary-blue-hover: #0369a1;
+      --success: #10b981;
+      --success-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #ef4444;
+      --danger-bg: #fee2e2;
+      --text-dark: #1e293b;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Trebuchet MS', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, var(--bg-yellow) 0%, var(--bg-blue) 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 750px;
+      background: var(--card-bg);
+      border: 3px solid var(--soft-blue);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 18px 40px rgba(2, 132, 199, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--accent-yellow), #38bdf8, var(--accent-yellow));
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--soft-yellow);
+      color: #854d0e;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      border: 1px solid #fde047;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.85rem;
+      color: var(--primary-blue);
+    }
+
+    p.subtitle {
+      margin: 0 0 24px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      font-size: 1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 580px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input-group label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 2px solid var(--soft-blue);
+      background: var(--soft-blue-light);
+      color: var(--text-dark);
+      font-size: 1rem;
+      font-weight: 600;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--primary-blue);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+    }
+
+    .btn {
+      padding: 13px 22px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary-blue);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-blue-hover);
+    }
+
+    .btn-yellow {
+      background: var(--accent-yellow);
+      color: #713f12;
+      box-shadow: 0 6px 16px rgba(250, 204, 21, 0.3);
+    }
+
+    .btn-yellow:hover:not(:disabled) {
+      background: #fde047;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header Stats Bar */
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--soft-blue-light);
+      border: 2px solid var(--soft-blue);
+      padding: 12px 16px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+
+    .hud-item strong {
+      color: var(--primary-blue);
+    }
+
+    .class-tag {
+      background: var(--soft-yellow);
+      color: #854d0e;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      margin-left: 4px;
+    }
+
+    .attempts-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      background: var(--soft-yellow);
+      color: #854d0e;
+      border: 1px solid #facc15;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 12px;
+      background: var(--soft-blue-light);
+      border: 1px solid var(--soft-blue);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-yellow), #38bdf8);
+      transition: width 0.35s ease;
+    }
+
+    .q-meta {
+      display: inline-block;
+      font-size: 0.85rem;
+      background: var(--soft-yellow-light);
+      color: #a16207;
+      border: 1px solid #fde047;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 1.18rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 14px 18px;
+      background: var(--soft-blue-light);
+      border: 2px solid var(--soft-blue);
+      color: var(--text-dark);
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary-blue);
+      background: var(--soft-yellow-light);
+      transform: translateX(4px);
+    }
+
+    .option-btn.wrong-attempt {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #991b1b;
+      text-decoration: line-through;
+      opacity: 0.75;
+    }
+
+    .option-btn.correct-choice {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #065f46;
+      font-weight: 800;
+    }
+
+    .fib-area {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .feedback-box {
+      padding: 15px 18px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      line-height: 1.5;
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    .feedback-retry {
+      background: var(--warning-bg);
+      border-left: 5px solid var(--warning);
+      color: #92400e;
+    }
+
+    .feedback-correct {
+      background: var(--success-bg);
+      border-left: 5px solid var(--success);
+      color: #065f46;
+    }
+
+    .feedback-wrong {
+      background: var(--danger-bg);
+      border-left: 5px solid var(--danger);
+      color: #991b1b;
+    }
+
+    .actions-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Leaderboard Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0;
+      border-radius: 16px;
+      border: 2px solid var(--soft-blue);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--soft-blue);
+    }
+
+    th {
+      background: var(--soft-blue);
+      color: #0c4a6e;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    tr:nth-child(even) {
+      background: var(--soft-blue-light);
+    }
+
+    tr.current-user {
+      background: var(--soft-yellow) !important;
+      font-weight: 800;
+      color: #713f12;
+    }
+
+    .score-banner {
+      background: linear-gradient(135deg, var(--soft-yellow-light), var(--soft-blue-light));
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+      margin-bottom: 18px;
+      border: 2px solid var(--accent-yellow);
+    }
+
+    .score-banner h2 {
+      margin: 0 0 6px;
+      color: var(--primary-blue);
+      font-size: 1.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- SCREEN 1: LOGIN -->
+  <div id="login-screen">
+    <span class="badge">✨ SPM Form 5 • English Quest</span>
+    <h1>Science & Technology Challenge</h1>
+    <p class="subtitle">
+      Sharpen your Grammar & Vocabulary across <strong>15 interactive tasks</strong>! You get <strong>2 attempts</strong> per question before moving on (+10 pts on 1st try, +5 pts on 2nd try).
+    </p>
+
+    <div class="form-grid">
+      <div class="input-group">
+        <label for="username-input">👤 Player Username</label>
+        <input type="text" id="username-input" placeholder="e.g., Aiman_Haziq" maxlength="20" />
+      </div>
+
+      <div class="input-group">
+        <label for="class-select">🏫 Select Your Class</label>
+        <select id="class-select">
+          <option value="">-- Choose Form 5 Class --</option>
+          <option value="5 Ibnu Sina">5 Ibnu Sina</option>
+          <option value="5 Ibnu Khaldun">5 Ibnu Khaldun</option>
+          <option value="5 Al-Batani">5 Al-Batani</option>
+          <option value="5 Al-Jabir">5 Al-Jabir</option>
+          <option value="5 Ar-Razi">5 Ar-Razi</option>
+          <option value="5 Al-Ghazali">5 Al-Ghazali</option>
+          <option value="5 Al-Farabi">5 Al-Farabi</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      <button class="btn btn-primary" onclick="startGame()">🚀 Start Challenge</button>
+      <button class="btn btn-yellow" onclick="showLeaderboardOnly()">🏆 View Class Rankings</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: QUIZ -->
+  <div id="quiz-screen" class="hidden">
+    <div class="hud">
+      <div class="hud-item">
+        Player: <strong id="hud-user"></strong>
+        <span class="class-tag" id="hud-class"></span>
+      </div>
+      <div class="hud-item">Task: <strong id="hud-progress">1 / 15</strong></div>
+      <div class="hud-item">Score: <strong id="hud-score">0</strong></div>
+      <div class="attempts-pill" id="hud-attempts">Attempts Left: 2</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="q-meta" id="q-category"></div>
+    <div class="q-text" id="q-text"></div>
+
+    <!-- Multiple Choice Container -->
+    <div id="mcq-container" class="options-grid"></div>
+
+    <!-- Fill in the Blank Container -->
+    <div id="fib-container" class="fib-area hidden">
+      <input type="text" id="fib-input" placeholder="Type your answer here..." autocomplete="off" />
+      <button class="btn btn-primary" id="fib-submit-btn" onclick="checkFIB()">Submit</button>
+    </div>
+
+    <!-- Instant Feedback Box -->
+    <div id="feedback-box" class="feedback-box hidden"></div>
+
+    <div class="actions-row">
+      <button class="btn btn-primary hidden" id="next-btn" onclick="nextQuestion()">Next Question →</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: RESULTS & LEADERBOARD -->
+  <div id="result-screen" class="hidden">
+    <span class="badge">🎉 Challenge Completed</span>
+    <h1>Form 5 Overall Ranking</h1>
+    <div id="final-summary" class="score-banner"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Username</th>
+            <th>Class</th>
+            <th>Score (Max 150)</th>
+            <th>Grade</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body"></tbody>
+      </table>
+    </div>
+
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      <button class="btn btn-primary" onclick="resetToLogin()">🔄 Play Again / Switch Player</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    // PART 1: MULTIPLE CHOICE (1-10)
+    {
+      type: "mcq",
+      category: "Task 1 • Vocabulary (Technology & Innovation)",
+      question: "Smartphones have completely __________ the way teenagers communicate and share information with one another.",
+      options: ["A. destroyed", "B. transformed", "C. prevented", "D. delayed"],
+      answer: 1,
+      explanation: "'Transformed' means changed completely in form or function—fitting how smartphones reshaped communication."
+    },
+    {
+      type: "mcq",
+      category: "Task 2 • Grammar (Present Perfect Passive)",
+      question: "A new solar-powered car __________ by a group of local university students for the national competition.",
+      options: ["A. has been invented", "B. has invented", "C. was inventing", "D. is invent"],
+      answer: 0,
+      explanation: "Passive voice is needed because the car receives the action ('has been invented')."
+    },
+    {
+      type: "mcq",
+      category: "Task 3 • Vocabulary (Cybersecurity & Online Safety)",
+      question: "You should never share your password online to protect your account from __________ hackers.",
+      options: ["A. generous", "B. reliable", "C. malicious", "D. harmless"],
+      answer: 2,
+      explanation: "'Malicious' means intending to do harm—commonly used to describe harmful hackers or software."
+    },
+    {
+      type: "mcq",
+      category: "Task 4 • Grammar (First Conditional)",
+      question: "If students __________ too much time playing video games late at night, they will feel exhausted in school the next day.",
+      options: ["A. spent", "B. spend", "C. will spend", "D. had spent"],
+      answer: 1,
+      explanation: "First Conditional uses 'If + present simple (spend), ... will + base verb'."
+    },
+    {
+      type: "mcq",
+      category: "Task 5 • Vocabulary (Green Technology)",
+      question: "Using __________ energy, such as solar and wind power, helps reduce air pollution and slows down global warming.",
+      options: ["A. renewable", "B. disposable", "C. artificial", "D. harmful"],
+      answer: 0,
+      explanation: "'Renewable' energy comes from natural sources that are constantly replenished."
+    },
+    {
+      type: "mcq",
+      category: "Task 6 • Grammar (Relative Pronouns)",
+      question: "The young scientist, __________ invented a low-cost water filter, won the National Innovation Award last month.",
+      options: ["A. which", "B. whose", "C. who", "D. where"],
+      answer: 2,
+      explanation: "Use 'who' for people when the pronoun acts as the subject of the relative clause."
+    },
+    {
+      type: "mcq",
+      category: "Task 7 • Vocabulary (Phrasal Verbs in Technology)",
+      question: "Remember to __________ your essay onto a USB drive so you do not lose your work if the computer crashes.",
+      options: ["A. log in", "B. back up", "C. turn off", "D. plug in"],
+      answer: 1,
+      explanation: "'Back up' means making a spare copy of digital files for safekeeping."
+    },
+    {
+      type: "mcq",
+      category: "Task 8 • Grammar (Subject-Verb Agreement)",
+      question: "Neither the tablet nor the wireless headphones __________ working properly after being dropped in water.",
+      options: ["A. is", "B. was", "C. are", "D. has been"],
+      answer: 2,
+      explanation: "With 'Neither... nor...', the verb agrees with the closer subject ('wireless headphones' = plural → 'are')."
+    },
+    {
+      type: "mcq",
+      category: "Task 9 • Vocabulary (Digital Gadgets)",
+      question: "Modern smartwatches are not only stylish but also __________ because they can track your heart rate and daily steps.",
+      options: ["A. fragile", "B. practical", "C. outdated", "D. complicated"],
+      answer: 1,
+      explanation: "'Practical' means useful and functional in everyday life."
+    },
+    {
+      type: "mcq",
+      category: "Task 10 • Grammar (Modals of Deduction)",
+      question: "This laptop battery drains within ten minutes; it __________ be faulty and needs to be replaced.",
+      options: ["A. must", "B. can't", "C. shouldn't", "D. wouldn't"],
+      answer: 0,
+      explanation: "Use 'must' when you are logically certain something is true based on strong evidence."
+    },
+
+    // PART 2: FILL IN THE BLANKS (11-15)
+    {
+      type: "fib",
+      category: "Task 11 • Vocabulary (Word Formation - Noun)",
+      question: "Thanks to rapid technological __________, doctors can now perform surgeries using tiny robotic cameras. (Root word: develop)",
+      accepted: ["development", "developments"],
+      displayAnswer: "development",
+      explanation: "The noun form of 'develop' is 'development' (or 'developments')."
+    },
+    {
+      type: "fib",
+      category: "Task 12 • Grammar (Dependent Prepositions)",
+      question: "Many teenagers today are addicted __________ social media and check their phones every few minutes.",
+      accepted: ["to"],
+      displayAnswer: "to",
+      explanation: "The correct collocation is 'addicted to' + noun/gerund."
+    },
+    {
+      type: "fib",
+      category: "Task 13 • Vocabulary (Contextual Clue)",
+      question: "Spending hours sitting in front of a computer without exercising can lead to an o _ _ _ _ (overweight) and unhealthy lifestyle.",
+      accepted: ["obese"],
+      displayAnswer: "obese",
+      explanation: "'Obese' means severely overweight, often linked to a sedentary screen-heavy lifestyle."
+    },
+    {
+      type: "fib",
+      category: "Task 14 • Grammar (Gerunds after Verbs)",
+      question: "The social media company denied __________ (sell) its users' personal data to advertising agencies.",
+      accepted: ["selling"],
+      displayAnswer: "selling",
+      explanation: "The verb 'deny' is followed by a gerund (-ing form): 'denied selling'."
+    },
+    {
+      type: "fib",
+      category: "Task 15 • Vocabulary (Contextual Clue)",
+      question: "In modern factories, human workers are often replaced by r _ _ _ _ _ that can assemble cars faster and without getting tired.",
+      accepted: ["robots"],
+      displayAnswer: "robots",
+      explanation: "'Robots' are automated machines programmed to carry out factory tasks."
+    }
+  ];
+
+  // Pre-populated existing users from the Form 5 classes
+  const defaultPlayers = [
+    { username: "Nurul_Huda", studentClass: "5 Ibnu Sina", score: 135 },
+    { username: "Daniel_Tan", studentClass: "5 Ibnu Khaldun", score: 120 },
+    { username: "Kavita_R", studentClass: "5 Al-Batani", score: 110 },
+    { username: "Hafiz_Zul", studentClass: "5 Al-Jabir", score: 95 },
+    { username: "Mei_Ling", studentClass: "5 Ar-Razi", score: 85 }
+  ];
+
+  let currentUser = "";
+  let currentClass = "";
+  let currentIndex = 0;
+  let score = 0;
+  let attemptsLeft = 2;
+  let questionLocked = false;
+
+  function getLeaderboard() {
+    const saved = localStorage.getItem("spm_scitech_leaderboard_v2");
+    if (saved) {
+      return JSON.parse(saved);
+    }
+    localStorage.setItem("spm_scitech_leaderboard_v2", JSON.stringify(defaultPlayers));
+    return [...defaultPlayers];
+  }
+
+  function saveScore(username, studentClass, finalScore) {
+    const board = getLeaderboard();
+    const existingIdx = board.findIndex(
+      p => p.username.toLowerCase() === username.toLowerCase() && p.studentClass === studentClass
+    );
+    if (existingIdx !== -1) {
+      if (finalScore > board[existingIdx].score) {
+        board[existingIdx].score = finalScore;
+      }
+    } else {
+      board.push({ username, studentClass, score: finalScore });
+    }
+    board.sort((a, b) => b.score - a.score);
+    localStorage.setItem("spm_scitech_leaderboard_v2", JSON.stringify(board));
+    return board;
+  }
+
+  function startGame() {
+    const input = document.getElementById("username-input").value.trim();
+    const selectedClass = document.getElementById("class-select").value;
+
+    if (!input) {
+      alert("Please enter your username before starting!");
+      return;
+    }
+    if (!selectedClass) {
+      alert("Please select your Form 5 class before starting!");
+      return;
+    }
+
+    currentUser = input;
+    currentClass = selectedClass;
+    currentIndex = 0;
+    score = 0;
+
+    document.getElementById("login-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.add("hidden");
+    document.getElementById("quiz-screen").classList.remove("hidden");
+
+    document.getElementById("hud-user").textContent = currentUser;
+    document.getElementById("hud-class").textContent = currentClass;
+
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    const q = questions[currentIndex];
+    attemptsLeft = 2;
+    questionLocked = false;
+
+    document.getElementById("hud-progress").textContent = `${currentIndex + 1} / ${questions.length}`;
+    document.getElementById("hud-score").textContent = score;
+    document.getElementById("hud-attempts").textContent = `Attempts Left: ${attemptsLeft}`;
+    document.getElementById("progress-bar").style.width = `${(currentIndex / questions.length) * 100}%`;
+
+    document.getElementById("q-category").textContent = q.category;
+    document.getElementById("q-text").textContent = q.question;
+
+    const feedbackBox = document.getElementById("feedback-box");
+    feedbackBox.className = "feedback-box hidden";
+    feedbackBox.innerHTML = "";
+
+    const nextBtn = document.getElementById("next-btn");
+    nextBtn.classList.add("hidden");
+    nextBtn.textContent = currentIndex === questions.length - 1 ? "Finish & View Ranking →" : "Next Question →";
+
+    const mcqContainer = document.getElementById("mcq-container");
+    const fibContainer = document.getElementById("fib-container");
+
+    if (q.type === "mcq") {
+      mcqContainer.classList.remove("hidden");
+      fibContainer.classList.add("hidden");
+      mcqContainer.innerHTML = "";
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.onclick = () => handleMCQ(idx, btn);
+        mcqContainer.appendChild(btn);
+      });
+    } else {
+      mcqContainer.classList.add("hidden");
+      fibContainer.classList.remove("hidden");
+      const fibInput = document.getElementById("fib-input");
+      const fibSubmit = document.getElementById("fib-submit-btn");
+      fibInput.value = "";
+      fibInput.disabled = false;
+      fibSubmit.disabled = false;
+      fibInput.focus();
+    }
+  }
+
+  function handleMCQ(selectedIdx, btnElement) {
+    if (questionLocked) return;
+    const q = questions[currentIndex];
+    const allButtons = document.querySelectorAll(".option-btn");
+
+    if (selectedIdx === q.answer) {
+      const earned = attemptsLeft === 2 ? 10 : 5;
+      score += earned;
+      questionLocked = true;
+      btnElement.classList.add("correct-choice");
+      allButtons.forEach(b => (b.disabled = true));
+      document.getElementById("hud-score").textContent = score;
+
+      showFeedback(
+        "correct",
+        `<strong>✅ Correct! (+${earned} pts)</strong><br>${q.explanation}`
+      );
+      document.getElementById("next-btn").classList.remove("hidden");
+    } else {
+      attemptsLeft--;
+      btnElement.disabled = true;
+      btnElement.classList.add("wrong-attempt");
+      document.getElementById("hud-attempts").textContent = `Attempts Left: ${attemptsLeft}`;
+
+      if (attemptsLeft > 0) {
+        showFeedback(
+          "retry",
+          `<strong>⚠️ Incorrect!</strong> You have <strong>1 attempt remaining</strong>. Try another option before moving on.`
+        );
+      } else {
+        questionLocked = true;
+        allButtons.forEach((b, i) => {
+          b.disabled = true;
+          if (i === q.answer) b.classList.add("correct-choice");
+        });
+        showFeedback(
+          "wrong",
+          `<strong>❌ Out of attempts! (0 pts)</strong> The correct answer is <strong>${q.options[q.answer]}</strong>.<br>${q.explanation}`
+        );
+        document.getElementById("next-btn").classList.remove("hidden");
+      }
+    }
+  }
+
+  function checkFIB() {
+    if (questionLocked) return;
+    const q = questions[currentIndex];
+    const fibInput = document.getElementById("fib-input");
+    const fibSubmit = document.getElementById("fib-submit-btn");
+    const userAns = fibInput.value.trim().toLowerCase();
+
+    if (!userAns) {
+      alert("Please type an answer first!");
+      return;
+    }
+
+    if (q.accepted.includes(userAns)) {
+      const earned = attemptsLeft === 2 ? 10 : 5;
+      score += earned;
+      questionLocked = true;
+      fibInput.disabled = true;
+      fibSubmit.disabled = true;
+      document.getElementById("hud-score").textContent = score;
+
+      showFeedback(
+        "correct",
+        `<strong>✅ Correct! (+${earned} pts)</strong><br>${q.explanation}`
+      );
+      document.getElementById("next-btn").classList.remove("hidden");
+    } else {
+      attemptsLeft--;
+      document.getElementById("hud-attempts").textContent = `Attempts Left: ${attemptsLeft}`;
+
+      if (attemptsLeft > 0) {
+        fibInput.value = "";
+        fibInput.focus();
+        showFeedback(
+          "retry",
+          `<strong>⚠️ Incorrect!</strong> You have <strong>1 attempt remaining</strong>. Check your spelling/grammar and try again.`
+        );
+      } else {
+        questionLocked = true;
+        fibInput.disabled = true;
+        fibSubmit.disabled = true;
+        showFeedback(
+          "wrong",
+          `<strong>❌ Out of attempts! (0 pts)</strong> The correct answer is <strong>${q.displayAnswer}</strong>.<br>${q.explanation}`
+        );
+        document.getElementById("next-btn").classList.remove("hidden");
+      }
+    }
+  }
+
+  document.getElementById("fib-input").addEventListener("keypress", function (e) {
+    if (e.key === "Enter") {
+      checkFIB();
+    }
+  });
+
+  function showFeedback(type, htmlMessage) {
+    const box = document.getElementById("feedback-box");
+    box.className = `feedback-box feedback-${type}`;
+    box.innerHTML = htmlMessage;
+  }
+
+  function nextQuestion() {
+    currentIndex++;
+    if (currentIndex < questions.length) {
+      loadQuestion();
+    } else {
+      finishGame();
+    }
+  }
+
+  function finishGame() {
+    document.getElementById("progress-bar").style.width = "100%";
+    document.getElementById("quiz-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
+
+    const board = saveScore(currentUser, currentClass, score);
+    const rank = board.findIndex(
+      p => p.username.toLowerCase() === currentUser.toLowerCase() && p.studentClass === currentClass
+    ) + 1;
+
+    document.getElementById("final-summary").innerHTML = `
+      <h2>${score} / 150 Points</h2>
+      <div>Awesome job, <strong>${currentUser}</strong> (${currentClass})! You are ranked <strong>#${rank}</strong> out of ${board.length} players.</div>
+    `;
+
+    renderLeaderboard(board, currentUser, currentClass);
+  }
+
+  function showLeaderboardOnly() {
+    const board = getLeaderboard();
+    document.getElementById("login-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
+    document.getElementById("final-summary").innerHTML = `
+      <h2>🏆 Form 5 Class Leaderboard</h2>
+      <div>Log in with your username and class to beat these scores!</div>
+    `;
+    renderLeaderboard(board, "", "");
+  }
+
+  function renderLeaderboard(board, highlightUser, highlightClass) {
+    const tbody = document.getElementById("leaderboard-body");
+    tbody.innerHTML = "";
+
+    board.forEach((player, idx) => {
+      const isMe =
+        highlightUser &&
+        player.username.toLowerCase() === highlightUser.toLowerCase() &&
+        player.studentClass === highlightClass;
+
+      const tr = document.createElement("tr");
+      if (isMe) tr.classList.add("current-user");
+
+      let medal = `#${idx + 1}`;
+      if (idx === 0) medal = "🥇 #1";
+      else if (idx === 1) medal = "🥈 #2";
+      else if (idx === 2) medal = "🥉 #3";
+
+      const grade =
+        player.score >= 120 ? "A (Distinction)" : player.score >= 90 ? "B (Credit)" : "C (Pass)";
+
+      tr.innerHTML = `
+        <td>${medal}</td>
+        <td>${player.username} ${isMe ? "⭐ (You)" : ""}</td>
+        <td><span class="class-tag">${player.studentClass}</span></td>
+        <td><strong>${player.score}</strong> pts</td>
+        <td>${grade}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function resetToLogin() {
+    document.getElementById("result-screen").classList.add("hidden");
+    document.getElementById("login-screen").classList.remove("hidden");
+    document.getElementById("username-input").value = "";
+    document.getElementById("class-select").value = "";
+  }
+</script>
+
+</body>
+</html>
